@@ -170,7 +170,7 @@ func TestConnectionNotAllowed(t *testing.T) {
 	require.NoError(t, err)
 
 	response := string(buf[:n])
-	require.Equal(t, "500 TEST Server\r\n", response)
+	require.Equal(t, "421 TEST Server\r\n", response)
 
 	_, err = conn.Write([]byte("NOOP\r\n"))
 	require.NoError(t, err)

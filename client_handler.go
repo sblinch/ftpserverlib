@@ -426,7 +426,7 @@ func (c *clientHandler) HandleCommands() {
 	if msg, err := c.server.driver.ClientConnected(c); err == nil {
 		c.writeMessage(StatusServiceReady, msg)
 	} else {
-		c.writeMessage(StatusSyntaxErrorNotRecognised, msg)
+		c.writeMessage(StatusServiceNotAvailable, msg)
 
 		return
 	}
