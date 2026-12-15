@@ -123,11 +123,7 @@ type clientHandler struct {
 }
 
 // newClientHandler initializes a client handler when someone connects
-func (server *FtpServer) newClientHandler(
-	connection net.Conn,
-	clientID uint32,
-	transferType TransferType,
-) *clientHandler {
+func (server *FtpServer) newClientHandler(connection net.Conn,	clientID uint32,	transferType TransferType) *clientHandler {
 	return &clientHandler{
 		server:              server,
 		conn:                connection,

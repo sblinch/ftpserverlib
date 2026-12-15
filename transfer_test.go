@@ -120,9 +120,7 @@ type ftpDownloadOptions struct {
 	otherWriter io.Writer
 }
 
-func ftpDownloadAndHashWithRawConnection(
-	t *testing.T, raw goftp.RawConn, fileName string, options *ftpDownloadOptions,
-) string {
+func ftpDownloadAndHashWithRawConnection(t *testing.T, raw goftp.RawConn, fileName string, options *ftpDownloadOptions) string {
 	t.Helper()
 
 	req := require.New(t)
@@ -173,9 +171,7 @@ type ftpUploadOptions struct {
 	deflateMode bool
 }
 
-func ftpUploadWithRawConnection(
-	t *testing.T, raw goftp.RawConn, file io.Reader, fileName string, options *ftpUploadOptions,
-) {
+func ftpUploadWithRawConnection(t *testing.T, raw goftp.RawConn, file io.Reader, fileName string, options *ftpUploadOptions) {
 	t.Helper()
 
 	req := require.New(t)

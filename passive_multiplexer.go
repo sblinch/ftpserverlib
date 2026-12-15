@@ -36,10 +36,7 @@ func newPassiveListenersManager(logger *slog.Logger) *passiveListenersManager {
 	}
 }
 
-func (m *passiveListenersManager) reserve(
-	remoteIP net.IP,
-	portRange PasvPortGetter,
-) (int, net.Listener, passiveDeadlineSetter, error) {
+func (m *passiveListenersManager) reserve(remoteIP net.IP,	portRange PasvPortGetter) (int, net.Listener, passiveDeadlineSetter, error) {
 	for _, candidate := range getPassivePortCandidates(portRange) {
 		listener, err := m.getOrCreate(candidate.listenedPort)
 		if err != nil {

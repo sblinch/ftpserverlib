@@ -406,9 +406,7 @@ func (driver *TestServerDriver) PreAuthUser(cc ClientContext, _ string) error {
 	return cc.SetTLSRequirement(driver.TLSRequirement)
 }
 
-func (driver *TestServerDriver) VerifyConnection(_ ClientContext, _ string,
-	_ *tls.Conn,
-) (ClientDriver, error) {
+func (driver *TestServerDriver) VerifyConnection(_ ClientContext, _ string,	_ *tls.Conn) (ClientDriver, error) {
 	switch driver.TLSVerificationReply {
 	case tlsVerificationFailed:
 		return nil, errInvalidTLSCertificate
